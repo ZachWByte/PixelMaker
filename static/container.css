@@ -1,0 +1,154 @@
+/* for the Colour Selections: */
+
+#colourSelector {
+    position: absolute;
+    top: 500px;
+    right: 500px;
+}
+
+#Wheel {
+    z-index: 100;
+    position: relative;
+}
+
+#CloseWheel {
+    z-index: 101;
+    position: relative;
+}
+
+#colourWheel {
+    display: none;
+    position: fixed; /* always relative to viewport */
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%); /* truly center based on its size */
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    z-index: 9999;
+}
+
+#CONTAINER_colourSelection {
+    display: grid;
+    grid-template-columns: repeat(2, 50px);
+    grid-template-rows: repeat(10,50px);
+    gap: 10px;
+    outline: 3px solid black;
+    width: 122px;
+    height: 500px;
+    overflow-y: auto; /* allows it to overflow, then can scroll*/
+    overflow-x: hidden;
+    padding: 5px;
+}
+
+#CONTAINER_colourSelection::-webkit-scrollbar {
+    width: 0;
+    background: transparent;
+}
+
+/* for individual colours */
+.one_col {
+    width: 50px;
+    height: 50px;
+    border: 1px solid black;
+    padding: 5px;
+    cursor: pointer;
+}
+
+    .one_col:hover {
+        box-shadow: 0 0 5px rgba(0,0,0,0.3);
+    }
+    .one_col.focused {
+        outline: 5px solid black;
+        z-index: 10;
+    }
+
+/* this is for individual buttons on the right side */
+.one_tool {
+    width: 50px;
+    height: 50px;
+    border: 1px solid black;
+    padding: 5px;
+
+    /* for the background image load from spritesheet */
+    background-image: url("assets/display.png");
+    background-repeat: no-repeat;
+    background-size: auto;
+
+    cursor: pointer;
+}
+.one_tool:hover {
+    box-shadow: 0 0 5px rgba(0,0,0,0.3);
+}
+
+.one_tool.focused {
+    outline: 5px solid black;
+    z-index: 10;
+}
+
+#CONTAINER_toolSelection {
+    display: grid;
+    grid-template-columns: repeat(2, 50px);
+    grid-template-rows: repeat(10,50px);
+    gap: 10px;
+    outline: 3px solid black;
+    width: 122px;
+    height: 500px;
+    overflow-y: auto; /* allows it to overflow, then can scroll*/
+    overflow-x: hidden;
+    padding: 5px;
+}
+
+#CONTAINER_toolSelection::-webkit-scrollbar {
+    width: 0;
+    background: transparent;
+}
+
+/* this is for the shape selector: */
+#shapeSelector {
+    background: white;
+    border: 1px solid black;
+    padding: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+}
+
+#shapeUI {
+    position: fixed;
+    width: 300px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, 100%);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 30;
+    display: none;
+}
+
+.one_shape {
+    width: 25px;
+    height: 25px;
+    border: 1px solid black;
+    padding: 5px;
+    z-index: 32;
+    cursor: pointer;
+    background-image: url("assets/display.png");
+    background-repeat: no-repeat;
+}
+
+#saveButton {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    padding: 12px 18px;
+    font-size: 16px;
+
+    color: green;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
